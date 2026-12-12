@@ -101,7 +101,7 @@ const changePassword = async () => {
                     <div><n-text depth="3">{{ t(hint) }}</n-text></div>
                 </div>
                 <n-switch :aria-label="t('pushTitle')" :value="enabled" :loading="busy"
-                    :disabled="busy || !supported" @update:value="toggle" />
+                    :disabled="busy || !supported" :aria-disabled="busy || !supported" @update:value="toggle" />
             </n-flex>
             <n-button @click="showAddressCredential = true" type="primary" secondary block strong>
                 {{ t(openSettings.addressPasswordLoginOnly ? 'showSessionToken' : 'showAddressCredential') }}

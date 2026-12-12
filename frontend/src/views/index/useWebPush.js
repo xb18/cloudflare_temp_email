@@ -47,8 +47,10 @@ export function useWebPush() {
             }
             const registration = await navigator.serviceWorker.getRegistration()
             if (!registration?.active) throw new Error('Service Worker unavailable')
+            const key = atob(publicKey.value.replace(/-/g, '+').replace(/_/g, '/'))
             const subscription = await registration.pushManager.subscribe({
-                userVisibleOnly: true, applicationServerKey: publicKey.value,
+                userVisibleOnly: true,
+                applicationServerKey: Uint8Array.from(key, char => char.charCodeAt(0)),
             })
             await update(mailbox, 'POST', subscription)
         } catch {

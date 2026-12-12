@@ -24,7 +24,16 @@ test('mail notifications require opt-in and stale devices cannot renew or unbind
       };
       const sub = { toJSON: () => subscription };
       Object.defineProperty(navigator.serviceWorker, 'getRegistration', { value: async () => ({
-        active: true, pushManager: { subscribe: async () => sub, getSubscription: async () => sub },
+        active: true,
+        pushManager: {
+          subscribe: async ({ userVisibleOnly, applicationServerKey }) => {
+            if (!userVisibleOnly || !(applicationServerKey instanceof Uint8Array) || applicationServerKey.length !== 65) {
+              throw new Error('Expected a visible subscription with an uncompressed P-256 key');
+            }
+            return sub;
+          },
+          getSubscription: async () => sub,
+        },
       }) });
     }, { subscription, jwt });
     const calls: string[] = [];
