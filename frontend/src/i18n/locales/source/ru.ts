@@ -1,4 +1,5 @@
 export const ruMessages = {
+  "views.Index.missingMail": "Письмо не найдено в этом ящике. Переключитесь на ящик получателя или проверьте, не удалено ли письмо.",
   "views.index.AccountSettings.pushTitle": "Уведомления о новых письмах",
   "views.index.AccountSettings.pushHint": "Получайте уведомления даже при закрытой странице. Это устройство заменит предыдущее для данного ящика.",
   "views.index.AccountSettings.pushInstall": "Добавьте сайт на экран «Домой» и откройте его оттуда, чтобы включить уведомления.",

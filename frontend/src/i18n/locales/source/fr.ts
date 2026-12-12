@@ -1,4 +1,5 @@
 export const frMessages = {
+  "views.Index.missingMail": "Message introuvable dans cette boîte. Ouvrez la boîte destinataire ou vérifiez si le message a été supprimé.",
   "views.index.AccountSettings.pushTitle": "Notifications de nouveaux messages",
   "views.index.AccountSettings.pushHint": "Recevez des alertes même si la page est fermée. Cet appareil remplace le précédent pour cette boîte.",
   "views.index.AccountSettings.pushInstall": "Ajoutez ce site à l’écran d’accueil et ouvrez-le depuis cet écran pour activer les notifications.",

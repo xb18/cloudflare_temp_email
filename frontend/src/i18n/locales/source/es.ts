@@ -1,4 +1,5 @@
 export const esMessages = {
+  "views.Index.missingMail": "No se encontró el mensaje en este buzón. Cambia al buzón de destino o comprueba si se eliminó el mensaje.",
   "views.index.AccountSettings.pushTitle": "Notificaciones de correo nuevo",
   "views.index.AccountSettings.pushHint": "Recibe avisos aunque cierres la página. Sustituye al dispositivo anterior de este buzón.",
   "views.index.AccountSettings.pushInstall": "Añade el sitio a la pantalla de inicio y ábrelo desde allí para activar las notificaciones.",

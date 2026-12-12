@@ -512,6 +512,7 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.Index": {
+    missingMail: { zh: "当前邮箱中未找到这封邮件。请切换到收件邮箱，或检查邮件是否已删除。", en: "Message not found in this mailbox. Switch to the receiving mailbox or check whether the message was deleted." },
     "about": {
       "en": "About",
       "zh": "关于"

@@ -1,4 +1,5 @@
 export const deMessages = {
+  "views.Index.missingMail": "Nachricht in diesem Postfach nicht gefunden. Wechsle zum Empfängerpostfach oder prüfe, ob die Nachricht gelöscht wurde.",
   "views.index.AccountSettings.pushTitle": "Benachrichtigungen bei neuen E-Mails",
   "views.index.AccountSettings.pushHint": "Auch bei geschlossener Seite benachrichtigen. Ersetzt das bisherige Gerät für dieses Postfach.",
   "views.index.AccountSettings.pushInstall": "Füge die Seite dem Home-Bildschirm hinzu und öffne sie von dort, um Benachrichtigungen zu aktivieren.",

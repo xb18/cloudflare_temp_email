@@ -1,4 +1,5 @@
 export const arMessages = {
+  "views.Index.missingMail": "لم يتم العثور على الرسالة في هذا الصندوق. انتقل إلى صندوق المستلم أو تحقق مما إذا كانت الرسالة قد حُذفت.",
   "views.index.AccountSettings.pushTitle": "إشعارات البريد الجديد",
   "views.index.AccountSettings.pushHint": "تلقَّ التنبيهات حتى عند إغلاق الصفحة. سيحل هذا الجهاز محل الجهاز السابق لهذا الصندوق.",
   "views.index.AccountSettings.pushInstall": "أضف الموقع إلى الشاشة الرئيسية وافتحه من هناك لتفعيل الإشعارات.",

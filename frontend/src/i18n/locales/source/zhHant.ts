@@ -1,4 +1,5 @@
 export const zhHantMessages = {
+  "views.Index.missingMail": "在目前的信箱中找不到這封郵件。請切換到收件信箱，或檢查郵件是否已刪除。",
   "views.index.AccountSettings.pushTitle": "新郵件通知",
   "views.index.AccountSettings.pushHint": "關閉網頁後也能收到通知。啟用後將取代此信箱先前綁定的裝置。",
   "views.index.AccountSettings.pushInstall": "請先將網站加入主畫面，再從主畫面開啟並啟用通知。",

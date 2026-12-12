@@ -34,9 +34,11 @@ const SendMail = defineAsyncComponent(() => {
 
 const { t } = useScopedI18n('views.Index')
 
+const missingMail = ref(false)
 const fetchMailData = async (limit, offset) => {
   if (mailIdQuery.value > 0) {
     const singleMail = await api.fetch(`/api/mail/${mailIdQuery.value}`);
+    missingMail.value = !singleMail;
     if (singleMail) return { results: [singleMail], count: 1 };
     return { results: [], count: 0 };
   }
@@ -89,6 +91,7 @@ const mailIdQuery = ref("")
 const showMailIdQuery = ref(false)
 
 const queryMail = () => {
+  missingMail.value = false;
   mailBoxKey.value = Date.now();
 }
 
@@ -126,6 +129,7 @@ watch(() => route.query.mail_id, id => {
                 {{ t('query') }}
               </n-button>
             </n-input-group>
+            <n-text v-if="missingMail" type="warning">{{ t('missingMail') }}</n-text>
           </div>
           <MailBox :key="`${mailBoxKey}:${inboxShowTotal}`" :showEMailTo="false" :showReply="openSettings.enableSendMail" :showSaveS3="openSettings.isS3Enabled"
             :saveToS3="saveToS3" :enableUserDeleteEmail="openSettings.enableUserDeleteEmail"

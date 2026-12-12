@@ -1,4 +1,5 @@
 export const itMessages = {
+  "views.Index.missingMail": "Messaggio non trovato in questa casella. Passa alla casella del destinatario o verifica se il messaggio è stato eliminato.",
   "views.index.AccountSettings.pushTitle": "Notifiche per nuove email",
   "views.index.AccountSettings.pushHint": "Ricevi avvisi anche a pagina chiusa. Sostituisce il dispositivo precedente per questa casella.",
   "views.index.AccountSettings.pushInstall": "Aggiungi il sito alla schermata Home e aprilo da lì per attivare le notifiche.",

@@ -1,4 +1,5 @@
 export const ptBRMessages = {
+  "views.Index.missingMail": "Mensagem não encontrada nesta caixa. Mude para a caixa de destino ou verifique se a mensagem foi excluída.",
   "views.index.AccountSettings.pushTitle": "Notificações de novos e-mails",
   "views.index.AccountSettings.pushHint": "Receba avisos mesmo com a página fechada. Substitui o dispositivo anterior desta caixa de entrada.",
   "views.index.AccountSettings.pushInstall": "Adicione o site à tela de início e abra-o por lá para ativar as notificações.",

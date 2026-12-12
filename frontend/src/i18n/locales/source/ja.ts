@@ -1,4 +1,5 @@
 export const jaMessages = {
+  "views.Index.missingMail": "このメールボックスにメールが見つかりません。受信先に切り替えるか、メールが削除されていないか確認してください。",
   "views.index.AccountSettings.pushTitle": "新着メール通知",
   "views.index.AccountSettings.pushHint": "ページを閉じても通知を受け取れます。このメールボックスの通知先がこの端末に切り替わります。",
   "views.index.AccountSettings.pushInstall": "サイトをホーム画面に追加し、そこから開いて通知を有効にしてください。",
