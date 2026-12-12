@@ -35,6 +35,30 @@ export function useWebPush() {
         bindings.value[mailbox] = { ...result, key: subscription.toJSON().keys.p256dh }
     }
 
+    async function getSubscription(manager, create) {
+        const current = await manager.getSubscription()
+        if (!current && !create) return null
+        const key = atob(publicKey.value.replace(/-/g, '+').replace(/_/g, '/'))
+        const applicationServerKey = Uint8Array.from(key, char => char.charCodeAt(0))
+        const existing = current?.options?.applicationServerKey
+        if (existing && (existing.byteLength !== applicationServerKey.length
+            || new Uint8Array(existing).some((byte, i) => byte !== applicationServerKey[i]))) {
+            await current.unsubscribe()
+        } else if (current) {
+            return current
+        }
+        return manager.subscribe({ userVisibleOnly: true, applicationServerKey })
+    }
+
+    let pending = false
+    function finish() {
+        busy.value = false
+        if (pending) {
+            pending = false
+            check()
+        }
+    }
+
     async function toggle(value) {
         const mailbox = address.value
         if (busy.value || !mailbox) return
@@ -47,23 +71,23 @@ export function useWebPush() {
             }
             const registration = await navigator.serviceWorker.getRegistration()
             if (!registration?.active) throw new Error('Service Worker unavailable')
-            const key = atob(publicKey.value.replace(/-/g, '+').replace(/_/g, '/'))
-            const subscription = await registration.pushManager.subscribe({
-                userVisibleOnly: true,
-                applicationServerKey: Uint8Array.from(key, char => char.charCodeAt(0)),
-            })
+            const subscription = await getSubscription(registration.pushManager, true)
             await update(mailbox, 'POST', subscription)
         } catch {
             message.error(t('pushError'))
         } finally {
-            busy.value = false
+            finish()
         }
     }
 
     async function check() {
         const mailbox = address.value
         const binding = bindings.value[mailbox]
-        if (!binding || !publicKey.value || !supported || busy.value || document.hidden) return
+        if (!binding || !publicKey.value || !supported || document.hidden) return
+        if (busy.value) {
+            pending = true
+            return
+        }
         if (binding.expiresAt <= Date.now()) {
             delete bindings.value[mailbox]
             return
@@ -72,7 +96,7 @@ export function useWebPush() {
         try {
             const registration = await navigator.serviceWorker.getRegistration()
             if (!registration?.active) return
-            const subscription = Notification.permission === 'granted' && await registration.pushManager.getSubscription()
+            const subscription = Notification.permission === 'granted' && await getSubscription(registration.pushManager, false)
             if (!subscription) {
                 await update(mailbox, 'DELETE')
             } else if (Date.now() >= binding.renewAt || subscription.toJSON().keys.p256dh !== binding.key) {
@@ -81,7 +105,7 @@ export function useWebPush() {
         } catch {
             message.warning(t('pushError'))
         } finally {
-            busy.value = false
+            finish()
         }
     }
 

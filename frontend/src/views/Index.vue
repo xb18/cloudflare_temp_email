@@ -1,7 +1,7 @@
 <script setup>
 import { defineAsyncComponent, provide, watch } from 'vue'
 import { useScopedI18n } from '@/i18n/app'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 import { useGlobalState } from '../store'
 import { api } from '../api'
@@ -23,6 +23,7 @@ import SimpleIndex from './index/SimpleIndex.vue';
 const { loading, settings, openSettings, indexTab, globalTabplacement, useSimpleIndex, inboxShowTotal } = useGlobalState()
 const message = useMessage()
 const route = useRoute()
+const router = useRouter()
 const isMobile = useIsMobile()
 provide('webPush', useWebPush())
 
@@ -37,8 +38,9 @@ const { t } = useScopedI18n('views.Index')
 const missingMail = ref(false)
 const fetchMailData = async (limit, offset) => {
   if (mailIdQuery.value > 0) {
+    const query = mailBoxKey.value
     const singleMail = await api.fetch(`/api/mail/${mailIdQuery.value}`);
-    missingMail.value = !singleMail;
+    if (query === mailBoxKey.value) missingMail.value = !singleMail;
     if (singleMail) return { results: [singleMail], count: 1 };
     return { results: [], count: 0 };
   }
@@ -86,13 +88,20 @@ const saveToS3 = async (mail_id, filename, blob) => {
   }
 }
 
-const mailBoxKey = ref("")
+const mailBoxKey = ref(0)
 const mailIdQuery = ref("")
 const showMailIdQuery = ref(false)
 
 const queryMail = () => {
   missingMail.value = false;
-  mailBoxKey.value = Date.now();
+  mailBoxKey.value++;
+}
+
+const enterSimpleMode = () => {
+  if (showMailIdQuery.value) {
+    router.replace({ query: { ...route.query, mail_id: undefined }, hash: route.hash })
+  }
+  useSimpleIndex.value = true
 }
 
 watch(() => route.query.mail_id, id => {
@@ -112,7 +121,7 @@ watch(() => route.query.mail_id, id => {
       <AddressBar />
       <n-tabs v-if="settings.address" type="card" v-model:value="indexTab" :placement="globalTabplacement">
         <template #prefix v-if="!isMobile">
-          <n-button @click="useSimpleIndex = true" tertiary size="small">
+          <n-button @click="enterSimpleMode" tertiary size="small">
             <template #icon>
               <n-icon>
                 <FullscreenExitOutlined />

@@ -22,17 +22,20 @@ test('mail notifications require opt-in and stale devices cannot renew or unbind
         localStorage.asked = Number(localStorage.asked || 0) + 1;
         return 'granted';
       };
-      const sub = { toJSON: () => subscription };
+      let current: Pick<PushSubscription, 'options' | 'unsubscribe'> | null = {
+        options: { applicationServerKey: new ArrayBuffer(65), userVisibleOnly: true },
+        unsubscribe: async () => { current = null; return true; },
+      };
       Object.defineProperty(navigator.serviceWorker, 'getRegistration', { value: async () => ({
         active: true,
         pushManager: {
           subscribe: async ({ userVisibleOnly, applicationServerKey }) => {
-            if (!userVisibleOnly || !(applicationServerKey instanceof Uint8Array) || applicationServerKey.length !== 65) {
+            if (current || !userVisibleOnly || !(applicationServerKey instanceof Uint8Array) || applicationServerKey.length !== 65) {
               throw new Error('Expected a visible subscription with an uncompressed P-256 key');
             }
-            return sub;
+            return { toJSON: () => subscription };
           },
-          getSubscription: async () => sub,
+          getSubscription: async () => current,
         },
       }) });
     }, { subscription, jwt });
