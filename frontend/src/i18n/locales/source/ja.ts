@@ -1,4 +1,10 @@
 export const jaMessages = {
+  "views.index.AccountSettings.pushTitle": "新着メール通知",
+  "views.index.AccountSettings.pushHint": "ページを閉じても通知を受け取れます。このメールボックスの通知先がこの端末に切り替わります。",
+  "views.index.AccountSettings.pushInstall": "サイトをホーム画面に追加し、そこから開いて通知を有効にしてください。",
+  "views.index.AccountSettings.pushUnsupported": "Web Push には HTTPS と対応ブラウザが必要です。",
+  "views.index.AccountSettings.pushPermission": "ブラウザまたは端末の設定で通知を許可してください。",
+  "views.index.AccountSettings.pushError": "通知設定を更新できませんでした。再試行してください。",
   "views.index.AccountSettings.customAiUseProxy": "サーバー側プロキシを使用",
   "views.index.AccountSettings.customAiDescription": "自分のモデルでメールを要約・翻訳できます。API URL と API キーが必要です。",
   "views.index.AccountSettings.customAiConfigure": "モデルを設定",

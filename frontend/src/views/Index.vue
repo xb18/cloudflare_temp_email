@@ -1,5 +1,5 @@
 <script setup>
-import { defineAsyncComponent, onMounted, watch } from 'vue'
+import { defineAsyncComponent, provide, watch } from 'vue'
 import { useScopedI18n } from '@/i18n/app'
 import { useRoute } from 'vue-router'
 
@@ -8,6 +8,7 @@ import { api } from '../api'
 import { useIsMobile } from '../utils/composables'
 import { FullscreenExitOutlined } from '@vicons/material'
 
+import { useWebPush } from './index/useWebPush'
 import AddressBar from './index/AddressBar.vue';
 import MailBox from '../components/MailBox.vue';
 import SendBox from '../components/SendBox.vue';
@@ -23,6 +24,7 @@ const { loading, settings, openSettings, indexTab, globalTabplacement, useSimple
 const message = useMessage()
 const route = useRoute()
 const isMobile = useIsMobile()
+provide('webPush', useWebPush())
 
 const SendMail = defineAsyncComponent(() => {
   loading.value = true;
@@ -90,26 +92,17 @@ const queryMail = () => {
   mailBoxKey.value = Date.now();
 }
 
-watch(route, () => {
-  if (!route.query.mail_id) {
-    showMailIdQuery.value = false;
-    mailIdQuery.value = "";
-    queryMail();
-  }
-})
-
-onMounted(() => {
-  if (route.query.mail_id) {
-    showMailIdQuery.value = true;
-    mailIdQuery.value = route.query.mail_id;
-    queryMail();
-  }
-})
+watch(() => route.query.mail_id, id => {
+  showMailIdQuery.value = !!id
+  mailIdQuery.value = id || ''
+  if (id) indexTab.value = 'mailbox'
+  queryMail()
+}, { immediate: true })
 </script>
 
 <template>
   <div>
-    <div v-if="useSimpleIndex">
+    <div v-if="useSimpleIndex && !showMailIdQuery">
       <SimpleIndex :key="Number(inboxShowTotal)" />
     </div>
     <div v-else>

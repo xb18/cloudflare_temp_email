@@ -1,4 +1,10 @@
 export const deMessages = {
+  "views.index.AccountSettings.pushTitle": "Benachrichtigungen bei neuen E-Mails",
+  "views.index.AccountSettings.pushHint": "Auch bei geschlossener Seite benachrichtigen. Ersetzt das bisherige Gerät für dieses Postfach.",
+  "views.index.AccountSettings.pushInstall": "Füge die Seite dem Home-Bildschirm hinzu und öffne sie von dort, um Benachrichtigungen zu aktivieren.",
+  "views.index.AccountSettings.pushUnsupported": "Web Push erfordert HTTPS und einen unterstützten Browser.",
+  "views.index.AccountSettings.pushPermission": "Erlaube Benachrichtigungen in den Browser- oder Geräteeinstellungen.",
+  "views.index.AccountSettings.pushError": "Benachrichtigungen konnten nicht aktualisiert werden. Versuche es erneut.",
   "views.index.AccountSettings.customAiUseProxy": "Serverseitigen Proxy verwenden",
   "views.index.AccountSettings.customAiDescription": "Fasse E-Mails mit deinem eigenen Modell zusammen und übersetze sie. API-Adresse und Schlüssel sind erforderlich.",
   "views.index.AccountSettings.customAiConfigure": "Modell konfigurieren",

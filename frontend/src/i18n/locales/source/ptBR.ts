@@ -1,4 +1,10 @@
 export const ptBRMessages = {
+  "views.index.AccountSettings.pushTitle": "Notificações de novos e-mails",
+  "views.index.AccountSettings.pushHint": "Receba avisos mesmo com a página fechada. Substitui o dispositivo anterior desta caixa de entrada.",
+  "views.index.AccountSettings.pushInstall": "Adicione o site à tela de início e abra-o por lá para ativar as notificações.",
+  "views.index.AccountSettings.pushUnsupported": "O Web Push requer HTTPS e um navegador compatível.",
+  "views.index.AccountSettings.pushPermission": "Permita notificações nas configurações do navegador ou dispositivo.",
+  "views.index.AccountSettings.pushError": "Não foi possível atualizar as notificações. Tente novamente.",
   "views.index.AccountSettings.customAiUseProxy": "Usar o proxy do servidor",
   "views.index.AccountSettings.customAiDescription": "Resuma e traduza e-mails com seu próprio modelo. Você precisa de um endereço e de uma chave de API.",
   "views.index.AccountSettings.customAiConfigure": "Configurar modelo",

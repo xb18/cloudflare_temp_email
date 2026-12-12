@@ -1,4 +1,10 @@
 export const frMessages = {
+  "views.index.AccountSettings.pushTitle": "Notifications de nouveaux messages",
+  "views.index.AccountSettings.pushHint": "Recevez des alertes même si la page est fermée. Cet appareil remplace le précédent pour cette boîte.",
+  "views.index.AccountSettings.pushInstall": "Ajoutez ce site à l’écran d’accueil et ouvrez-le depuis cet écran pour activer les notifications.",
+  "views.index.AccountSettings.pushUnsupported": "Web Push nécessite HTTPS et un navigateur compatible.",
+  "views.index.AccountSettings.pushPermission": "Autorisez les notifications dans les réglages du navigateur ou de l’appareil.",
+  "views.index.AccountSettings.pushError": "Impossible de mettre à jour les notifications. Réessayez.",
   "components.FilterEditor.hint": "Pas de conditions: tout correspond",
   "components.FilterEditor.visual": "Visuel",
   "components.FilterEditor.invalid": "Règle non valide : contrôle de la structure, des opérateurs, des options et du régex. Maximum 8 niveaux et 100 nœuds.",

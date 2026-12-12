@@ -1,5 +1,15 @@
 # Mail API {#mail-api}
 
+## [Web Push](./mailbox#web-push)
+
+`Authorization: Bearer <jwt>` · `Content-Type: application/json`
+
+- `POST /api/web_push` — `{ address, subscription }` → `{ bindingId, expiresAt, renewAt }`
+- `PUT /api/web_push` — `{ address, subscription, bindingId }` → `{ bindingId, expiresAt, renewAt }` / `null`
+- `DELETE /api/web_push` — `{ address, bindingId }` → `{ success: true }`
+
+`subscription = PushSubscription.toJSON()` · `expiresAt`, `renewAt` = Unix (ms)
+
 ## Mailbox Password JWT Validation and Renewal {#mailbox-password-jwt-validation-and-renewal}
 
 قبول وثائق تفويض البريد وجلسات كلمة السر التي تتضمن وثائق تفويض البريد القديمة `type: "address_password_login"`, `address`, `address_id`, `iat`و `exp`التحقق من التوقيعات والهوية البريدية، ويشترط أن تكون جلسات كلمة السر غير مكتملة، وأن تصدر في موعد لا يتجاوز الوقت الحالي، وأن تكون صالحة لمدة لا تزيد على 30 يوما.

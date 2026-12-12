@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { inject, ref } from 'vue'
 import { useScopedI18n } from '@/i18n/app'
 import { useRouter } from 'vue-router'
 
@@ -14,6 +14,7 @@ const {
 } = useGlobalState()
 const router = useRouter()
 const message = useMessage()
+const { enabled, busy, supported, hint, toggle } = inject('webPush')
 
 const showLogout = ref(false)
 const showDeleteAccount = ref(false)
@@ -94,6 +95,14 @@ const changePassword = async () => {
 <template>
     <div class="center" v-if="settings.address">
         <n-card :bordered="false" embedded class="account-card">
+            <n-flex v-if="openSettings.webPushPublicKey" align="center" justify="space-between" :wrap="false">
+                <div>
+                    <n-text strong>{{ t('pushTitle') }}</n-text>
+                    <div><n-text depth="3">{{ t(hint) }}</n-text></div>
+                </div>
+                <n-switch :aria-label="t('pushTitle')" :value="enabled" :loading="busy"
+                    :disabled="busy || !supported" @update:value="toggle" />
+            </n-flex>
             <n-button @click="showAddressCredential = true" type="primary" secondary block strong>
                 {{ t(openSettings.addressPasswordLoginOnly ? 'showSessionToken' : 'showAddressCredential') }}
             </n-button>

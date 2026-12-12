@@ -1,4 +1,10 @@
 export const ruMessages = {
+  "views.index.AccountSettings.pushTitle": "Уведомления о новых письмах",
+  "views.index.AccountSettings.pushHint": "Получайте уведомления даже при закрытой странице. Это устройство заменит предыдущее для данного ящика.",
+  "views.index.AccountSettings.pushInstall": "Добавьте сайт на экран «Домой» и откройте его оттуда, чтобы включить уведомления.",
+  "views.index.AccountSettings.pushUnsupported": "Для Web Push нужны HTTPS и совместимый браузер.",
+  "views.index.AccountSettings.pushPermission": "Разрешите уведомления в настройках браузера или устройства.",
+  "views.index.AccountSettings.pushError": "Не удалось обновить уведомления. Повторите попытку.",
   "components.FilterEditor.hint": "Никаких условий: соответствуй всему",
   "components.FilterEditor.visual": "визуальный",
   "components.FilterEditor.invalid": "Недействительное правило: проверка структуры, операторов, опций и регекса. Максимально 8 уровней и 100 узлов.",

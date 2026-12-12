@@ -19,6 +19,7 @@
 
 ### 新功能
 
+- feat: |Web Push| 支援關閉信箱頁面後接收新郵件通知。
 - feat: |Webhook| 改進 Bark 模板：改用 POST `/push`，`device_key` 放在 JSON 請求體而非 URL 中；預設不再包含郵件正文，已儲存的 Webhook 設定不受影響。
 - feat: |i18n| 為前端、Worker、Telegram 和文件加入繁體中文、法文、俄文及義大利文。
 - feat: |i18n| 補齊 Worker 錯誤提示、Telegram 語言選擇和阿拉伯語文件

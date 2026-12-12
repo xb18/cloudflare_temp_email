@@ -1,8 +1,7 @@
 import { Context } from "hono";
 
-import { getDomains, getEnvStringList, getJsonObjectValue, getJsonSetting, getMailDomain, includesDomain, isDomainOrSubdomain, normalizeAddressDomain, normalizeDomain } from "../utils";
+import { getDomains, getEnvStringList, getJsonObjectValue, getMailDomain, includesDomain, isDomainOrSubdomain, normalizeAddressDomain, normalizeDomain } from "../utils";
 import { EmailRuleSettings } from "../models";
-import { CONSTANTS } from "../constants";
 
 type ReceiveMail = (message: ForwardableEmailMessage, onStored: () => void) => Promise<void>;
 
@@ -114,7 +113,8 @@ async function forwardByRules(
     message: ForwardableEmailMessage,
     env: Bindings,
     rawEmail: string,
-    receiveMail: ReceiveMail
+    receiveMail: ReceiveMail,
+    emailRuleSettings: EmailRuleSettings | null
 ): Promise<{ deleteOriginal: boolean }> {
     const deleteOriginalResults: boolean[] = [];
     try {
@@ -122,12 +122,6 @@ async function forwardByRules(
         const subdomainForwardAddressList = getJsonObjectValue<SubdomainForwardAddressList[]>(
             env.SUBDOMAIN_FORWARD_ADDRESS_LIST
         ) || [];
-
-        // 获取数据库配置
-        const emailRuleSettings = await getJsonSetting<EmailRuleSettings>(
-            { env: env } as Context<HonoCustomType>,
-            CONSTANTS.EMAIL_RULE_SETTINGS_KEY
-        );
 
         // 合并两个配置，env 里的配置优先级更高
         const allRules = [
@@ -185,13 +179,14 @@ async function forwardEmail(
     message: ForwardableEmailMessage,
     env: Bindings,
     rawEmail: string,
-    receiveMail: ReceiveMail
+    receiveMail: ReceiveMail,
+    emailRuleSettings: EmailRuleSettings | null
 ): Promise<{ deleteOriginal: boolean }> {
     // 全局转发
     await forwardToGlobalAddresses(message, env);
 
     // 规则转发
-    const ruleResult = await forwardByRules(message, env, rawEmail, receiveMail);
+    const ruleResult = await forwardByRules(message, env, rawEmail, receiveMail, emailRuleSettings);
     return {
         deleteOriginal: ruleResult.deleteOriginal,
     };

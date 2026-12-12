@@ -1,5 +1,15 @@
 # Почта API {#mail-api}
 
+## [Web Push](./mailbox#web-push)
+
+`Authorization: Bearer <jwt>` · `Content-Type: application/json`
+
+- `POST /api/web_push` — `{ address, subscription }` → `{ bindingId, expiresAt, renewAt }`
+- `PUT /api/web_push` — `{ address, subscription, bindingId }` → `{ bindingId, expiresAt, renewAt }` / `null`
+- `DELETE /api/web_push` — `{ address, bindingId }` → `{ success: true }`
+
+`subscription = PushSubscription.toJSON()` · `expiresAt`, `renewAt` = Unix (ms)
+
 ## Пароль почтового ящика JWT Проверка и продление {#mailbox-password-jwt-validation-and-renewal}
 
 API Mailbox принимают унаследованные учетные данные почтового ящика и сессии паролей, содержащие `type: "address_password_login"`, `address`, `address_id`, `iat`и `exp`Бэкэнд проверяет подписи и личность почтового ящика, и требует, чтобы сеансы пароля были не истекшими, выданными не позднее текущего времени и действительными не более 30 дней.

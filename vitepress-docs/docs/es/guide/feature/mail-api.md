@@ -1,5 +1,15 @@
 # API de correo electrónico {#mail-api}
 
+## [Web Push](./mailbox#web-push)
+
+`Authorization: Bearer <jwt>` · `Content-Type: application/json`
+
+- `POST /api/web_push` — `{ address, subscription }` → `{ bindingId, expiresAt, renewAt }`
+- `PUT /api/web_push` — `{ address, subscription, bindingId }` → `{ bindingId, expiresAt, renewAt }` / `null`
+- `DELETE /api/web_push` — `{ address, bindingId }` → `{ success: true }`
+
+`subscription = PushSubscription.toJSON()` · `expiresAt`, `renewAt` = Unix (ms)
+
 ## Verificación y renovación de contraseña de buzón y JWT {#mailbox-password-jwt-validation-and-renewal}
 
 Las API de Mailbox aceptan credenciales de buzón tradicionales y sesiones de contraseña que contienen `type: "address_password_login"`, `address`, `address_id`, `iat` y `exp`. El backend verifica las firmas y la identidad de la bandeja de correo, y exige que las sesiones con contraseña no sean caducadas, se emitan a más tardar en la hora actual, y sean válidas por no más de 30 días.

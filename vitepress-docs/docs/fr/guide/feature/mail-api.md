@@ -1,5 +1,15 @@
 # Courriel API {#mail-api}
 
+## [Web Push](./mailbox#web-push)
+
+`Authorization: Bearer <jwt>` · `Content-Type: application/json`
+
+- `POST /api/web_push` — `{ address, subscription }` → `{ bindingId, expiresAt, renewAt }`
+- `PUT /api/web_push` — `{ address, subscription, bindingId }` → `{ bindingId, expiresAt, renewAt }` / `null`
+- `DELETE /api/web_push` — `{ address, bindingId }` → `{ success: true }`
+
+`subscription = PushSubscription.toJSON()` · `expiresAt`, `renewAt` = Unix (ms)
+
 ## Mailbox Mot de passe Validation et renouvellement JWT {#mailbox-password-jwt-validation-and-renewal}
 
 Les API de boîte aux lettres acceptent les lettres d'identification et les sessions de mot de passe `type: "address_password_login"`, `address`, `address_id`, `iat`et `exp`. Le moteur vérifie les signatures et l'identité de la boîte aux lettres, et exige que les sessions de mot de passe soient inexpirées, publiées au plus tard à l'heure actuelle, et valides pendant au plus 30 jours.

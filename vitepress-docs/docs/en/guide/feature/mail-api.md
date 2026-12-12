@@ -1,5 +1,15 @@
 # Mail API
 
+## [Web Push](./mailbox#web-push)
+
+`Authorization: Bearer <jwt>` · `Content-Type: application/json`
+
+- `POST /api/web_push` — `{ address, subscription }` → `{ bindingId, expiresAt, renewAt }`
+- `PUT /api/web_push` — `{ address, subscription, bindingId }` → `{ bindingId, expiresAt, renewAt }` / `null`
+- `DELETE /api/web_push` — `{ address, bindingId }` → `{ success: true }`
+
+`subscription = PushSubscription.toJSON()` · `expiresAt`, `renewAt` = Unix (ms)
+
 ## Mailbox Password JWT Validation and Renewal
 
 Mailbox APIs accept legacy mailbox credentials and password sessions containing `type: "address_password_login"`, `address`, `address_id`, `iat`, and `exp`. The backend verifies signatures and mailbox identity, and requires password sessions to be unexpired, issued no later than the current time, and valid for no more than 30 days.

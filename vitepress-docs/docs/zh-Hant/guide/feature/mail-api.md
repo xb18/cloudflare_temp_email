@@ -1,5 +1,15 @@
 # 檢視郵件 API
 
+## [Web Push](./mailbox#web-push)
+
+`Authorization: Bearer <jwt>` · `Content-Type: application/json`
+
+- `POST /api/web_push` — `{ address, subscription }` → `{ bindingId, expiresAt, renewAt }`
+- `PUT /api/web_push` — `{ address, subscription, bindingId }` → `{ bindingId, expiresAt, renewAt }` / `null`
+- `DELETE /api/web_push` — `{ address, bindingId }` → `{ success: true }`
+
+`subscription = PushSubscription.toJSON()` · `expiresAt`, `renewAt` = Unix (ms)
+
 ## 郵箱密碼登入 JWT 的鑑權與續期
 
 郵箱 API 支援兩種 JWT：原有郵箱憑據，以及帶 `type: "address_password_login"`、`address`、`address_id`、`iat` 和 `exp` 的密碼登入會話。後端繼續校驗簽名和郵箱身份，並要求密碼登入會話未過期、簽發時間不晚於當前時間、有效期不超過 30 天。

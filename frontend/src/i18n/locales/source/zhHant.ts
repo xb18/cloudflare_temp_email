@@ -1,4 +1,10 @@
 export const zhHantMessages = {
+  "views.index.AccountSettings.pushTitle": "新郵件通知",
+  "views.index.AccountSettings.pushHint": "關閉網頁後也能收到通知。啟用後將取代此信箱先前綁定的裝置。",
+  "views.index.AccountSettings.pushInstall": "請先將網站加入主畫面，再從主畫面開啟並啟用通知。",
+  "views.index.AccountSettings.pushUnsupported": "請使用 HTTPS 和支援推播的瀏覽器。",
+  "views.index.AccountSettings.pushPermission": "請在瀏覽器或系統設定中允許通知。",
+  "views.index.AccountSettings.pushError": "無法更新通知設定，請重試。",
   "components.FilterEditor.hint": "未設定條件時全部透過",
   "components.FilterEditor.visual": "視覺化",
   "components.FilterEditor.invalid": "規則無效，請檢查結構、運算子、選項和正則；最多 8 層、100 個節點",

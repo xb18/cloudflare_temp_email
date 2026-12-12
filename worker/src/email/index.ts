@@ -9,6 +9,7 @@ import { commonParseMail } from "../utils/mail_parser";
 import { check_if_junk_mail } from "./check_junk";
 import { remove_attachment_if_need } from "./check_attachment";
 import { extractEmailInfo } from "../mail_ai_processing/ai_extract";
+import { sendWebPush, webPushEnabled } from "./web_push";
 import { forwardEmail } from "./forward";
 import { EmailRuleSettings } from "../models";
 import { CONSTANTS } from "../constants";
@@ -17,7 +18,7 @@ import { deleteRawMail, storeRawMail } from "./storage";
 
 async function receiveEmail(
     message: ForwardableEmailMessage, env: Bindings, ctx: ExecutionContext,
-    allowForward: boolean = true, onStored?: () => void
+    inheritedRules?: EmailRuleSettings | null, onStored?: () => void
 ): Promise<void> {
     const toAddress = normalizeAddressDomain(message.to);
     if (await isBlocked(message, env)) {
@@ -42,11 +43,13 @@ async function receiveEmail(
         console.error("check junk mail error", error);
     }
 
+    const allowForward = inheritedRules === undefined;
+    const emailRuleSettings = allowForward ? await getJsonSetting<EmailRuleSettings>(
+        { env: env } as Context<HonoCustomType>, CONSTANTS.EMAIL_RULE_SETTINGS_KEY
+    ) : inheritedRules;
+
     // check if unknown address mail
     try {
-        const emailRuleSettings = await getJsonSetting<EmailRuleSettings>(
-            { env: env } as Context<HonoCustomType>, CONSTANTS.EMAIL_RULE_SETTINGS_KEY
-        );
         if (emailRuleSettings?.blockReceiveUnknowAddressEmail) {
             const db_address_id = await env.DB.prepare(
                 `SELECT id FROM address where name = ? `
@@ -87,8 +90,14 @@ async function receiveEmail(
     // forward email
     const { deleteOriginal: deleteAfterForward } = allowForward
         ? await forwardEmail(message, env, rawEmail,
-            (targetMessage, onTargetStored) => receiveEmail(targetMessage, env, ctx, false, onTargetStored))
+            (targetMessage, onTargetStored) => receiveEmail(targetMessage, env, ctx, emailRuleSettings, onTargetStored),
+            emailRuleSettings)
         : { deleteOriginal: false };
+
+    if (storedMailId && !deleteAfterForward && webPushEnabled(env)) {
+        ctx.waitUntil(sendWebPush(env, toAddress, storedMailId)
+            .catch(() => console.error("Web Push delivery failed")));
+    }
 
     // AI email content extraction
     const aiExtractResult = await extractEmailInfo(parsedEmailContext, env, storedMailId, toAddress);

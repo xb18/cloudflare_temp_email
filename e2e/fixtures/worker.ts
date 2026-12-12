@@ -74,6 +74,12 @@ app.all('*', async c => {
   const customMailProcessing = c.req.header('x-test-custom-mail-processing');
   const env = {
     ...c.env,
+    ...(c.req.header('x-test-web-push') ? {
+      ENABLE_WEB_PUSH: true,
+      VAPID_PUBLIC_KEY: c.req.header('x-test-web-push'),
+      VAPID_PRIVATE_KEY: 'unused',
+      VAPID_SUBJECT: 'mailto:test@example.com',
+    } : {}),
     ...(passwordMode ? {
       ADDRESS_PASSWORD_LOGIN_ONLY: true,
       ENABLE_ADDRESS_PASSWORD: passwordMode === 'password-only',

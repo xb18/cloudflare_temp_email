@@ -1,4 +1,10 @@
 export const esMessages = {
+  "views.index.AccountSettings.pushTitle": "Notificaciones de correo nuevo",
+  "views.index.AccountSettings.pushHint": "Recibe avisos aunque cierres la página. Sustituye al dispositivo anterior de este buzón.",
+  "views.index.AccountSettings.pushInstall": "Añade el sitio a la pantalla de inicio y ábrelo desde allí para activar las notificaciones.",
+  "views.index.AccountSettings.pushUnsupported": "Web Push requiere HTTPS y un navegador compatible.",
+  "views.index.AccountSettings.pushPermission": "Permite las notificaciones en los ajustes del navegador o del dispositivo.",
+  "views.index.AccountSettings.pushError": "No se pudieron actualizar las notificaciones. Inténtalo de nuevo.",
   "views.index.AccountSettings.customAiUseProxy": "Usar el proxy del servidor",
   "views.index.AccountSettings.customAiDescription": "Resume y traduce correos con tu propio modelo. Necesitas una URL y una clave de API.",
   "views.index.AccountSettings.customAiConfigure": "Configurar modelo",

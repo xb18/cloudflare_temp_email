@@ -1,5 +1,15 @@
 # Mail-API {#mail-api}
 
+## [Web Push](./mailbox#web-push)
+
+`Authorization: Bearer <jwt>` · `Content-Type: application/json`
+
+- `POST /api/web_push` — `{ address, subscription }` → `{ bindingId, expiresAt, renewAt }`
+- `PUT /api/web_push` — `{ address, subscription, bindingId }` → `{ bindingId, expiresAt, renewAt }` / `null`
+- `DELETE /api/web_push` — `{ address, bindingId }` → `{ success: true }`
+
+`subscription = PushSubscription.toJSON()` · `expiresAt`, `renewAt` = Unix (ms)
+
 ## Postfach-Passwort, JWT-Validierung und Erneuerung {#mailbox-password-jwt-validation-and-renewal}
 
 Die Postfach-APIs akzeptieren veraltete Postfach-Credentials und Passwort-Sessions, die `type: "address_password_login"`, `address`, `address_id`, `iat` und `exp` enthalten. Das Backend überprüft die Signatur und die Identität der Postfachadresse und verlangt, dass die Passwortsitzungen nicht abgelaufen sind, nicht später als zur aktuellen Zeit ausgestellt wurden und nicht länger als 30 Tage gültig sind.

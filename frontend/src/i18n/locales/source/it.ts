@@ -1,4 +1,10 @@
 export const itMessages = {
+  "views.index.AccountSettings.pushTitle": "Notifiche per nuove email",
+  "views.index.AccountSettings.pushHint": "Ricevi avvisi anche a pagina chiusa. Sostituisce il dispositivo precedente per questa casella.",
+  "views.index.AccountSettings.pushInstall": "Aggiungi il sito alla schermata Home e aprilo da lì per attivare le notifiche.",
+  "views.index.AccountSettings.pushUnsupported": "Web Push richiede HTTPS e un browser compatibile.",
+  "views.index.AccountSettings.pushPermission": "Consenti le notifiche nelle impostazioni del browser o del dispositivo.",
+  "views.index.AccountSettings.pushError": "Impossibile aggiornare le notifiche. Riprova.",
   "components.FilterEditor.hint": "Nessuna condizione: abbinare tutto",
   "components.FilterEditor.visual": "Visuale",
   "components.FilterEditor.invalid": "Regola non valida: struttura di controllo, operatori, opzioni e regex. Massimo 8 livelli e 100 nodi.",

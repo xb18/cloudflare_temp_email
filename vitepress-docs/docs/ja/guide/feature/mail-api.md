@@ -1,5 +1,15 @@
 # メールAPI {#mail-api}
 
+## [Web Push](./mailbox#web-push)
+
+`Authorization: Bearer <jwt>` · `Content-Type: application/json`
+
+- `POST /api/web_push` — `{ address, subscription }` → `{ bindingId, expiresAt, renewAt }`
+- `PUT /api/web_push` — `{ address, subscription, bindingId }` → `{ bindingId, expiresAt, renewAt }` / `null`
+- `DELETE /api/web_push` — `{ address, bindingId }` → `{ success: true }`
+
+`subscription = PushSubscription.toJSON()` · `expiresAt`, `renewAt` = Unix (ms)
+
 ## メールボックスパスワード JWT検証と更新 {#mailbox-password-jwt-validation-and-renewal}
 
 メールボックスAPIは、`type: "address_password_login"`、`address`、`address_id`、`iat`、`exp`を含む従来のメールボックス認証情報とパスワードセッションを受け付けます。 バックエンドは署名とメールボックスのIDを検証し、パスワードセッションは期限切れでないこと、現在時刻以降に発行されていないこと、および30日を超えない有効期間であることが求められます。
